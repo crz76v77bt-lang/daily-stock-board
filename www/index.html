@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142a38">
+  <title>选股排名台</title>
+  <meta name="description" content="查看市场、申万行业与指数内的每日模型排名。">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap heading">
+      <div><span class="kicker">DAILY RANKINGS</span><h1>选股排名台</h1><p>全市场、申万一级行业与指数成分排名</p></div>
+      <div class="asof"><span>信号日期</span><strong id="signal-date">—</strong></div>
+    </div>
+  </header>
+  <main class="wrap workspace">
+    <section class="panel search-panel" aria-labelledby="search-title">
+      <h2 id="search-title">查询个股</h2>
+      <form id="stock-search" role="search">
+        <label class="sr-only" for="stock-query">输入股票代码或简称</label>
+        <input id="stock-query" list="stock-suggestions" name="stock" placeholder="输入股票代码或简称" autocomplete="off" required disabled>
+        <datalist id="stock-suggestions"></datalist>
+        <button class="primary" type="submit" disabled>查询</button>
+      </form>
+      <p id="search-feedback" class="muted" aria-live="polite"></p>
+      <div id="stock-detail" hidden aria-live="polite"></div>
+    </section>
+    <section class="panel board-panel" aria-labelledby="board-title">
+      <div class="board-head">
+        <div><h2 id="board-title">当日榜单</h2><p id="board-meta" class="muted" aria-live="polite">正在加载排名…</p></div>
+        <div id="scope-tabs" class="tabs" role="group" aria-label="排名范围">
+          <button data-kind="market" aria-pressed="true" disabled>市场</button>
+          <button data-kind="industry" aria-pressed="false" disabled>行业</button>
+          <button data-kind="index" aria-pressed="false" disabled>指数</button>
+        </div>
+      </div>
+      <div id="board-select-row" class="selector" hidden>
+        <label for="board-select" id="board-select-label">选择榜单</label>
+        <select id="board-select"></select>
+      </div>
+      <table id="rank-table" hidden>
+        <thead><tr><th>名次</th><th>股票</th><th class="industry-col">申万一级行业</th><th>池内排名</th></tr></thead>
+        <tbody id="ranking"></tbody>
+      </table>
+      <div id="board-footer" class="board-footer" hidden><span id="row-count" class="muted"></span><button id="show-more" type="button">显示更多</button></div>
+    </section>
+    <footer class="method">市场池为满足实盘基础条件且两个模型都有分数的股票。各股票池内分别对 XGB 与 ResNet 排名，再等权合成。指数标注所用月末成分日期。分母为该池当日实际参与排名的股票数。</footer>
+  </main>
+</body>
+</html>
